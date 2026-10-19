@@ -56,7 +56,9 @@ With custom Quill options, the attribute is bound to them (JSON written by PHP):
 Behavior:
 
 - On attach, the editor is created on the div with the hidden input value as content.
-- On each text change, the hidden input receives the `.ql-editor` HTML.
+- On each text change, the hidden input receives the `.ql-editor` HTML and dispatches a bubbling `change` event.
+- Bullet lists come out of Quill 2 as `<ol><li data-list="bullet">`: the HTML is shown elsewhere (page, PDF) after the
+  server side conversion `Blackcube\Ssr\Helpers\Quill::cleanHtml()` (`blackcube/ssr`), which turns them into `<ul>`.
 - Links: `http://`, `https://` and `://` links keep their target; other links lose it.
 
 ## License

@@ -20,6 +20,7 @@ Quill.register(BlackcubeLink, true);
 /**
  * Quill editor on the markup rendered by the PHP Elastic field (blackcube/yii-form):
  * the hidden input holds the HTML posted with the form, the empty div becomes the editor.
+ * Each change of the text is written to the hidden input, which dispatches a bubbling change event.
  */
 @customAttribute({ name: 'bleet-quilljs', defaultProperty: 'options' })
 export class BleetQuilljsCustomAttribute {
@@ -60,6 +61,7 @@ export class BleetQuilljsCustomAttribute {
     private onTextChange = () => {
         if (this.hiddenField !== null) {
             this.hiddenField.value = this.editorElement?.querySelector('.ql-editor')?.innerHTML ?? '';
+            this.hiddenField.dispatchEvent(new Event('change', { bubbles: true }));
             this.logger.trace(this.hiddenField.value);
         }
     };
