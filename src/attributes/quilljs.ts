@@ -18,8 +18,8 @@ class BlackcubeLink extends Link {
 Quill.register(BlackcubeLink, true);
 
 /**
- * Quill editor on the markup rendered by the PHP Elastic field (blackcube/yii-form):
- * the hidden input holds the HTML posted with the form, the empty div becomes the editor.
+ * Quill editor on the markup rendered by the PHP Elastic field (blackcube/bleet): [data-quilljs=value] is the
+ * hidden input holding the HTML posted with the form, [data-quilljs=editor] the element that becomes the editor.
  * Each change of the text is written to the hidden input, which dispatches a bubbling change event.
  */
 @customAttribute({ name: 'bleet-quilljs', defaultProperty: 'options' })
@@ -48,8 +48,8 @@ export class BleetQuilljsCustomAttribute {
 
     public attached(): void {
         this.logger.debug('Attached');
-        this.hiddenField = this.element.querySelector(':scope > input[type="hidden"]');
-        this.editorElement = this.element.querySelector(':scope > div');
+        this.hiddenField = this.element.querySelector('[data-quilljs=value]');
+        this.editorElement = this.element.querySelector('[data-quilljs=editor]');
         if (this.hiddenField !== null && this.editorElement !== null) {
             this.editorElement.innerHTML = this.hiddenField.value;
             this.options.theme = 'snow';
