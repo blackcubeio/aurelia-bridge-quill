@@ -1,7 +1,7 @@
 {
     "name": "@blackcube/aurelia-bridge-quill",
     "version": "1.0.0-rc2",
-    "description": "Blackcube Aurelia 2 bridge for Quill: the bleet-quilljs attribute of the Elastic wysiwyg field",
+    "description": "Blackcube Aurelia 2 bridge for Quill: the blak-quilljs attribute of the Elastic wysiwyg field",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
     "license": "BSD-3-Clause",
     "type": "module",
