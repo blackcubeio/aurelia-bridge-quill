@@ -22,8 +22,8 @@ Quill.register(BlackcubeLink, true);
  * hidden input holding the HTML posted with the form, [data-quilljs=editor] the element that becomes the editor.
  * Each change of the text is written to the hidden input, which dispatches a bubbling change event.
  */
-@customAttribute({ name: 'bleet-quilljs', defaultProperty: 'options' })
-export class BleetQuilljsCustomAttribute {
+@customAttribute({ name: 'blak-quilljs', defaultProperty: 'options' })
+export class BlakQuilljsCustomAttribute {
     private hiddenField: HTMLInputElement | null = null;
     private editorElement: HTMLElement | null = null;
     private quill?: Quill;
@@ -41,7 +41,7 @@ export class BleetQuilljsCustomAttribute {
     };
 
     public constructor(
-        private readonly logger: ILogger = resolve(ILogger).scopeTo('bleet-quilljs'),
+        private readonly logger: ILogger = resolve(ILogger).scopeTo('blak-quilljs'),
         private readonly element: HTMLElement = resolve(INode) as HTMLElement,
     ) {
     }

@@ -1,12 +1,12 @@
 import { IContainer, IRegistry } from 'aurelia';
-import { BleetQuilljsCustomAttribute } from './attributes/quilljs';
+import { BlakQuilljsCustomAttribute } from './attributes/quilljs';
 
 export {
-    BleetQuilljsCustomAttribute
+    BlakQuilljsCustomAttribute
 };
 
 export const QuillConfiguration = {
     register(container: IContainer) {
-        return container.register(BleetQuilljsCustomAttribute as unknown as IRegistry);
+        return container.register(BlakQuilljsCustomAttribute as unknown as IRegistry);
     }
 };

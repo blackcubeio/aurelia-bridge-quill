@@ -1,6 +1,6 @@
 # @blackcube/aurelia-bridge-quill
 
-Aurelia 2 bridge for [Quill](https://quilljs.com/): the `bleet-quilljs` attribute that turns the wysiwyg field
+Aurelia 2 bridge for [Quill](https://quilljs.com/): the `blak-quilljs` attribute that turns the wysiwyg field
 of `blackcube/bleet` (the `Elastic` field, format `wysiwyg`) into a Quill editor.
 
 The bridge holds behavior only: the markup comes from PHP, the styles from the Quill theme CSS imported by the
@@ -18,22 +18,22 @@ Peer dependencies: `aurelia` `^2.0.0-rc.2`, `quill` `^2.0.3`.
 
 ```typescript
 import Aurelia from 'aurelia';
-import { BleetConfiguration } from '@blackcube/aurelia-kit';
+import { BlakConfiguration } from '@blackcube/aurelia-kit';
 import { QuillConfiguration } from '@blackcube/aurelia-bridge-quill';
 
 const au = new Aurelia();
-au.register(BleetConfiguration, QuillConfiguration);
+au.register(BlakConfiguration, QuillConfiguration);
 au.enhance({ host: document.body, component: {} });
 ```
 
 The application imports the Quill theme stylesheet (`quill/dist/quill.snow.css`) in its own CSS.
 
-## `bleet-quilljs`
+## `blak-quilljs`
 
 Markup rendered by PHP (`blackcube/bleet`, `Elastic` field with format `wysiwyg`):
 
 ```html
-<div bleet-quilljs>
+<div blak-quilljs>
     <input type="hidden" id="page-body" name="Page[body]" value="&lt;p&gt;Current HTML&lt;/p&gt;" data-quilljs="value">
     <div data-quilljs="editor"></div>
 </div>
@@ -42,7 +42,7 @@ Markup rendered by PHP (`blackcube/bleet`, `Elastic` field with format `wysiwyg`
 With custom Quill options, the attribute is bound to them (JSON written by PHP):
 
 ```html
-<div bleet-quilljs.bind='{"theme":"snow","modules":{"toolbar":[["bold","italic"]]},"formats":["bold","italic"]}'>
+<div blak-quilljs.bind='{"theme":"snow","modules":{"toolbar":[["bold","italic"]]},"formats":["bold","italic"]}'>
     …
 </div>
 ```
