@@ -14,7 +14,7 @@
 npm install @blackcube/aurelia-bridge-quill quill
 ```
 
-Peers: `aurelia` `^2.0.0-rc.2`, `quill` `^2.0.3` (`package.json:31-34`).
+Peers: `aurelia` `^2.0.0-rc.2`, `quill` `^2.0.3` (`package.json:42-45`).
 
 ## Configuration
 

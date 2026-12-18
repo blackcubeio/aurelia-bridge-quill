@@ -16,7 +16,7 @@ application.
 | Attribute | `blak-quilljs`, default property `options` (`src/attributes/quilljs.ts:25`) |
 | Bindables | `options: QuillOptions`, default `snow`, toolbar bold/italic/underline, bullet list, link, those formats (`:31-41`) |
 | Global effect | the link format `BlackcubeLink` replaces Quill's for every editor of the page (`:5-18`) |
-| Requires | peers `aurelia` `^2.0.0-rc.2`, `quill` `^2.0.3` (`package.json:31-34`) |
+| Requires | peers `aurelia` `^2.0.0-rc.2`, `quill` `^2.0.3` (`package.json:42-45`) |
 | Server side | `blackcube/bleet` (`Elastic` field, format `wysiwyg`) renders the markup; `blackcube/ssr` (`Quill::cleanHtml()`) converts the HTML for display |
 | License | BSD-3-Clause |
 
