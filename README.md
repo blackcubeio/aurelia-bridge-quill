@@ -47,7 +47,7 @@ default toolbar. See [docs/blak-quilljs.md](docs/blak-quilljs.md).
 
 | Package | |
 |---|---|
-| [`blackcube/bleet`](https://packagist.org/packages/blackcube/bleet) ([GitHub](https://github.com/blackcubeio/bleet)) | PHP: renders the `Elastic` field of format `wysiwyg`, the markup of `blak-quilljs` |
+| [`blackcube/bleet`](https://packagist.org/packages/blackcube/bleet) ([GitHub](https://github.com/blackcubeio/bleet)) | PHP: renders the `Elastic` field of format `wysiwyg` (`Bleet::elastic()`), the markup of `blak-quilljs` |
 | [`blackcube/ssr`](https://packagist.org/packages/blackcube/ssr) ([GitHub](https://github.com/blackcubeio/ssr)) | PHP: `Quill::cleanHtml()` converts the posted HTML for display |
 | [`@blackcube/aurelia-kit`](https://www.npmjs.com/package/@blackcube/aurelia-kit) | the kit of the application: `BlakConfiguration`, the `blak-*` attributes, the channels, the toaster |
 
