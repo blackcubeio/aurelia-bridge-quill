@@ -1,10 +1,13 @@
 # @blackcube/aurelia-bridge-quill
 
-Aurelia 2 bridge for [Quill](https://quilljs.com/): the `blak-quilljs` attribute that turns the wysiwyg field
-of `blackcube/bleet` (the `Elastic` field, format `wysiwyg`) into a Quill editor.
+Aurelia 2 bridge for [Quill](https://quilljs.com/): the `blak-quilljs` attribute that turns the wysiwyg field of
+`blackcube/bleet` (the `Elastic` field, format `wysiwyg`) into a Quill editor whose HTML the form posts.
 
-The bridge holds behavior only: the markup comes from PHP, the styles from the Quill theme CSS imported by the
+The bridge holds behavior only: the markup comes from PHP, the styles from the Quill theme stylesheet imported by the
 application.
+
+Documentation: [docs/](docs/index.md) for developers, [llm-doc/](llm-doc/index.md) for LLMs — both shipped in the
+package.
 
 ## Installation
 
@@ -12,55 +15,37 @@ application.
 npm install @blackcube/aurelia-bridge-quill quill
 ```
 
-Peer dependencies: `aurelia` `^2.0.0-rc.2`, `quill` `^2.0.3`.
+Peer dependencies: `aurelia` `^2.0.0-rc.2`, `quill` `^2.0.3`. ESM only.
 
 ## Configuration
 
 ```typescript
 import Aurelia from 'aurelia';
-import { BlakConfiguration } from '@blackcube/aurelia-kit';
 import { QuillConfiguration } from '@blackcube/aurelia-bridge-quill';
 
 const au = new Aurelia();
-au.register(BlakConfiguration, QuillConfiguration);
+au.register(QuillConfiguration);
 au.enhance({ host: document.body, component: {} });
 ```
 
-The application imports the Quill theme stylesheet (`quill/dist/quill.snow.css`) in its own CSS.
+The application imports `quill/dist/quill.snow.css` in its own CSS. See [docs/installation.md](docs/installation.md).
 
 ## `blak-quilljs`
 
-Markup rendered by PHP (`blackcube/bleet`, `Elastic` field with format `wysiwyg`):
-
 ```html
 <div blak-quilljs>
-    <input type="hidden" id="page-body" name="Page[body]" value="&lt;p&gt;Current HTML&lt;/p&gt;" data-quilljs="value">
+    <input type="hidden" name="Page[body]" value="&lt;p&gt;Current HTML&lt;/p&gt;" data-quilljs="value">
     <div data-quilljs="editor"></div>
 </div>
 ```
 
-With custom Quill options, the attribute is bound to them (JSON written by PHP):
+`[data-quilljs=editor]` becomes the editor, with the HTML of `[data-quilljs=value]`; each change writes the HTML back
+to that field, which dispatches a bubbling `change`. Options bound by PHP (`blak-quilljs.bind='{…}'`) replace the
+default toolbar. See [docs/blak-quilljs.md](docs/blak-quilljs.md).
 
-```html
-<div blak-quilljs.bind='{"theme":"snow","modules":{"toolbar":[["bold","italic"]]},"formats":["bold","italic"]}'>
-    …
-</div>
-```
+## Tests
 
-| Element | Role |
-|---|---|
-| `[data-quilljs=value]` | the hidden input holding the HTML: its `value` fills the editor on attach, and receives the editor HTML on each change, so the form posts it |
-| `[data-quilljs=editor]` | becomes the Quill editor |
-| attribute value (`.bind`) | Quill options; default: `snow` theme, bold / italic / underline / bullet list / link |
-
-Behavior:
-
-- On attach, the editor is created on `[data-quilljs=editor]` with the value of `[data-quilljs=value]` as content;
-  without both targets, nothing happens.
-- On each text change, the hidden input receives the `.ql-editor` HTML and dispatches a bubbling `change` event.
-- Bullet lists come out of Quill 2 as `<ol><li data-list="bullet">`: the HTML is shown elsewhere (page, PDF) after the
-  server side conversion `Blackcube\Ssr\Helpers\Quill::cleanHtml()` (`blackcube/ssr`), which turns them into `<ul>`.
-- Links: `http://`, `https://` and `://` links keep their target; other links lose it.
+`npm test`: Vitest in Chromium (Playwright), the markup of the contract with the real Quill and the real keyboard.
 
 ## License
 
